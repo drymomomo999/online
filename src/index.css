@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-museum-gold: #C5A059;
+  --color-museum-bronze: #8C6239;
+  --color-museum-dark: #1A1A1A;
+  --color-museum-paper: #F5F2E8;
+  --color-museum-crimson: #8B0000;
+  
+  --font-serif: "Noto Serif SC", serif;
+  --font-sans: "Noto Sans SC", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-museum-paper text-museum-dark font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.visitor-view {
+  @apply relative min-h-screen overflow-hidden;
+}
+
+.parallax-bg {
+  @apply absolute inset-0 z-0 bg-cover bg-fixed bg-center;
+}
+
+.content-section {
+  @apply relative z-10 py-20 px-6 max-w-6xl mx-auto;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-museum-gold/20 rounded-lg p-8 shadow-xl;
+}
+
+/* Custom scrollbar for museum feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-museum-paper;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-museum-gold/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-museum-gold;
+}
